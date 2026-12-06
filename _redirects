@@ -1,0 +1,3 @@
+/soundpath /tamgascan/ 301
+/soundpath/ /tamgascan/ 301
+/soundpath/* /tamgascan/:splat 301
