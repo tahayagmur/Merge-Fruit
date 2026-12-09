@@ -16,7 +16,7 @@
 
   /* ======================= AYAR ======================= */
   var AYAR = {
-    aktif: false,          // true = herkes için açık. false iken yalnızca ?odeme=test ile açılan oturumda çalışır
+    aktif: true,           // true = herkes için açık. false iken yalnızca ?odeme=test ile açılan oturumda çalışır
     sunucu: 'https://tamga-odeme.ceo-c7e.workers.dev'
   };
   /* ==================================================== */
