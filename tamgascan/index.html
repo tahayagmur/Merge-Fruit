@@ -16,7 +16,7 @@
   ===================== YAYIN ÖNCESİ KONTROL =====================
   [x] Fiyatlar: bireysel $290/yıl, firma $1.490/yıl (17.10.2026 onaylandı)
   [x] İletişim: ceo@bionests.com
-  [ ] Paddle: /assets/odeme.js içinde AYAR.aktif=true + token; bu sayfada CONFIG.plans priceId'leri.
+  [x] Ödeme: Creem. /assets/odeme.js içinde AYAR.aktif=true; paketler bu sayfada CONFIG.plans sku alanında.
       Kapalıyken (veya priceId girilmemişken) butonlar e-posta taslağı açar.
   [ ] Footer'daki /terms.html, /product-privacy.html, /refund-policy.html yayında mı?
   [ ] Sayfadaki her özellik v0.12.2'de doğrulandı (17.10.2026). Yeni iddia eklemeden önce programda kontrol et.
@@ -329,12 +329,12 @@ footer .seller{flex-basis:100%;font-size:12.5px}
 const CONFIG = {
   product: 'soundpath',
   contactEmail: 'ceo@bionests.com',
-  // Ödeme: /assets/odeme.js içindeki AYAR.aktif açıksa Paddle, kapalıysa e-posta talebi. Fiyat kimliklerini Paddle'dan yaz.
+  // Ödeme: /assets/odeme.js içindeki AYAR.aktif açıksa Creem ödeme sayfası, kapalıysa e-posta talebi. sku = ödeme sunucusundaki paket adı.
   currency: '$',
   plans: [
-    { id:'trial',   price:null, priceId:null,              featured:false },
-    { id:'single',  price:290,  priceId:{ sandbox:'pri_01m55xfnbkmnggnt7cxhgtevtk', production:'pri_01m587t5h1bcjyhks0sh5c7x17' }, featured:true  },
-    { id:'company', price:1490, priceId:{ sandbox:'pri_01m55xj9yp5ncjjhs4xzjry3s0', production:'pri_01m587vb0rcfxmhpm4bf2m7rqw' }, featured:false }
+    { id:'trial',   price:null, sku:null,                featured:false },
+    { id:'single',  price:290,  sku:'tamgascan-single',  featured:true  },
+    { id:'company', price:1490, sku:'tamgascan-company', featured:false }
   ]
 };
 /* =================================================================== */
@@ -433,9 +433,8 @@ function mail(kind) {
   location.href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body + src)}`;
 }
 async function buy(plan) {
-  const priceId = plan.priceId && typeof plan.priceId === 'object' ? plan.priceId[PAY.ortam || 'sandbox'] : plan.priceId;
-  if (plan.id === 'trial' || !online() || !priceId || /REPLACE/.test(priceId)) return mail(plan.id);
-  const opened = await PAY.ac({ urun: CONFIG.product, plan: plan.id, priceId, dil: LANG });
+  if (plan.id === 'trial' || !online() || !plan.sku) return mail(plan.id);
+  const opened = await PAY.ac({ sku: plan.sku, urun: 'tamgascan', plan: plan.id, dil: LANG });
   if (!opened) mail(plan.id);
 }
 document.addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (!a) return; e.preventDefault(); if (a.dataset.track) track(a.dataset.track); mail(a.dataset.act); });

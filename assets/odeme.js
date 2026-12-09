@@ -1,10 +1,14 @@
 /*!
  * TamgaStudio ortak ödeme dosyası — bütün ürün sayfaları bunu kullanır.
- * Paddle'ı açıp kapatmak, anahtarı veya sandbox/canlı ayarını değiştirmek için YALNIZCA aşağıdaki AYAR bloğunu düzenle.
+ * Ödeme sağlayıcısı: Creem (satıcı kaydı / Merchant of Record).
+ * Satın al düğmesi müşteriyi ödeme sunucusuna gönderir; sunucu Creem ödeme sayfasını açar
+ * (dil ve kampanya kaynağı satışa yazılır, lisans ödeme sonrası e-postayla gider).
+ *
+ * Açıp kapatmak için YALNIZCA aşağıdaki AYAR bloğunu düzenle.
  *
  * Ürün sayfasında kullanım:
  *   <script src="/assets/odeme.js"></script>
- *   if (TamgaOdeme.aktif) TamgaOdeme.ac({ urun:'soundpath', plan:'single', priceId:'pri_...', dil:'tr' });
+ *   if (TamgaOdeme.aktif) TamgaOdeme.ac({ sku:'tamgascan-single', urun:'tamgascan', plan:'single', dil:'tr' });
  *   else  ... e-posta ile talep ...
  */
 (function () {
@@ -12,24 +16,18 @@
 
   /* ======================= AYAR ======================= */
   var AYAR = {
-    aktif: false,                       // true = herkes için açık. false iken yalnızca ?odeme=test adresinde açılır (sandbox denemesi)
-    ortam: 'sandbox',                   // 'sandbox' | 'production'  (canlıya geçerken 'production')
-    tokenlar: {                         // Paddle > Developer tools > Authentication > client-side token (gizli değildir)
-      sandbox: 'test_812366a9d4899975422befbd623',
-      production: 'live_e5f3813b164ef34ad0bbd062428'
-    },
-    basariSayfasi: '/odeme-tamam.html'  // ödeme sonrası yönlendirme
+    aktif: false,          // true = herkes için açık. false iken yalnızca ?odeme=test ile açılan oturumda çalışır
+    sunucu: 'https://tamga-odeme.ceo-c7e.workers.dev'
   };
-  AYAR.token = AYAR.tokenlar[AYAR.ortam];
   /* ==================================================== */
 
-  /* ---- test modu: ?odeme=test ile bu oturumda sandbox ödemesi açılır, ?odeme=kapat ile kapanır ---- */
+  /* ---- deneme: ?odeme=test bu oturumda satın almayı açar, ?odeme=kapat kapatır ---- */
   var testModu = false;
   try {
     var t = new URLSearchParams(location.search).get('odeme');
     if (t === 'test') sessionStorage.setItem('ts_odeme_test', '1');
     if (t === 'kapat') sessionStorage.removeItem('ts_odeme_test');
-    testModu = AYAR.ortam === 'sandbox' && sessionStorage.getItem('ts_odeme_test') === '1';
+    testModu = sessionStorage.getItem('ts_odeme_test') === '1';
   } catch (e) {}
 
   /* ---- kampanya kaynağı (UTM): ilk ve son tıklama, bütün ürünlerde ortak ---- */
@@ -52,51 +50,20 @@
     try { if (window.gtag) window.gtag('event', name, d); } catch (e) {}
   }
 
-  /* ---- Paddle.js yalnızca gerektiğinde yüklenir ---- */
-  var yukleniyor = null;
-  function paddle() {
-    if (yukleniyor) return yukleniyor;
-    yukleniyor = new Promise(function (resolve, reject) {
-      if (window.Paddle && window.Paddle.Checkout) return resolve(window.Paddle);
-      var s = document.createElement('script');
-      s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
-      s.onload = function () {
-        try {
-          if (AYAR.ortam === 'sandbox') window.Paddle.Environment.set('sandbox');
-          window.Paddle.Initialize({ token: AYAR.token });
-          resolve(window.Paddle);
-        } catch (e) { reject(e); }
-      };
-      s.onerror = function () { reject(new Error('Paddle yüklenemedi')); };
-      document.head.appendChild(s);
-    });
-    return yukleniyor;
-  }
-
-  function customData(urun, plan, dil) {
-    var d = { product: urun, plan: plan, lang: dil === 'tr' ? 'tr' : 'en', page: location.pathname };
-    Object.keys(utm.last).forEach(function (k) { d['last_' + k] = utm.last[k]; });
-    Object.keys(utm.first).forEach(function (k) { d['first_' + k] = utm.first[k]; });
-    return d;
-  }
-
-  /** Ödeme penceresini açar. Paddle kapalıysa veya yüklenemezse false döner (sayfa e-posta talebine düşer). */
+  /** Ödeme sayfasına gider. Kapalıysa veya paket kodu yoksa false döner (sayfa e-posta talebine düşer). */
   function ac(o) {
-    if (!api.aktif || !o || !o.priceId) return Promise.resolve(false);
+    if (!api.aktif || !o || !o.sku) return Promise.resolve(false);
     track('checkout_open', { product: o.urun, plan: o.plan });
-    return paddle().then(function (P) {
-      var settings = { displayMode: 'overlay', locale: o.dil === 'tr' ? 'tr' : 'en', successUrl: location.origin + AYAR.basariSayfasi + '?p=' + encodeURIComponent(o.urun) + '&lang=' + (o.dil === 'tr' ? 'tr' : 'en') };
-      var req = { items: [{ priceId: o.priceId, quantity: 1 }], customData: customData(o.urun, o.plan, o.dil), settings: settings };
-      if (o.email) req.customer = { email: o.email };
-      P.Checkout.open(req);
-      return true;
-    }).catch(function () { return false; });
+    var q = new URLSearchParams({ p: o.sku, lang: o.dil === 'tr' ? 'tr' : 'en' });
+    Object.keys(utm.last).forEach(function (k) { q.set(k, String(utm.last[k]).slice(0, 80)); });
+    location.href = AYAR.sunucu + '/checkout?' + q.toString();
+    return Promise.resolve(true);
   }
 
   var api = {
-    get aktif() { return !!((AYAR.aktif || testModu) && AYAR.token); },
+    get aktif() { return !!((AYAR.aktif || testModu) && AYAR.sunucu); },
     testModu: testModu,
-    ortam: AYAR.ortam,
+    saglayici: 'creem',
     utm: utm,
     track: track,
     ac: ac
