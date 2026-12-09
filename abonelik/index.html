@@ -19,14 +19,17 @@
 <main>
   <h1 id="t">Abonelik sayfanız açılıyor…</h1>
   <p id="e">Opening your subscription page…</p>
-  <p id="m" hidden>Bağlantı eksik görünüyor. Lütfen e-postadaki bağlantıyı tam olarak açın ya da <a href="mailto:ceo@bionests.com">ceo@bionests.com</a> adresine yazın.<br>The link looks incomplete. Please open the full link from the email or write to <a href="mailto:ceo@bionests.com">ceo@bionests.com</a>.</p>
+  <p id="m" hidden>Bağlantı eksik görünüyor. Aboneliğinizi <a href="https://www.creem.io/my-orders/login">Creem müşteri sayfasından</a> satın alırken kullandığınız e-posta ile giriş yaparak yönetebilir veya iptal edebilirsiniz.<br>The link looks incomplete. You can manage or cancel your subscription on the <a href="https://www.creem.io/my-orders/login">Creem customer page</a> by signing in with the email you used at checkout.</p>
 </main>
 <script>
   (function () {
     var SUNUCU = 'https://tamga-odeme.ceo-c7e.workers.dev/abonelik';
-    var k = new URLSearchParams(location.search).get('k');
-    if (k && /^[A-Za-z0-9]{1,40}\.[A-Za-z0-9_-]{12}$/.test(k)) {
-      location.replace(SUNUCU + '?k=' + encodeURIComponent(k));
+    var q = new URLSearchParams(location.search), re = /^[A-Za-z0-9]{1,40}\.[A-Za-z0-9_-]{12}$/;
+    var c = q.get('c'), k = q.get('k');
+    if (c && re.test(c)) {
+      location.replace(SUNUCU + '?c=' + encodeURIComponent(c));        // Creem müşteri portalı
+    } else if (k && re.test(k)) {
+      location.replace(SUNUCU + '?k=' + encodeURIComponent(k));        // eski (Paddle) bağlantılar
     } else {
       document.getElementById('t').hidden = true;
       document.getElementById('e').hidden = true;
