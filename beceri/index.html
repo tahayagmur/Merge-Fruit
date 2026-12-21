@@ -217,8 +217,8 @@ function score(){
 }
 
 function vWelcome(){return `<h1>Bakalım gerçekten işe yarıyor mu?</h1>
-<p>Bu, Overwell’in vaat ettiği akışın çalışan bir modeli: kısa bir test, sana göre bir plan ve her biri tek bir araç öğreten 5 dakikalık dersler. CBT, ACT ve öz-şefkat araştırmalarından gelen teknikler.</p>
-<div class="card"><h3>Overwell’de olmayan bir şey ekledim: ölçüm</h3><p class="mute" style="margin:0">Başta 5 soruluk bir taban ölçüm alınır. Her derste önce/sonra puan, ertesi gün “uyguladın mı?” sorusu gelir. 7. günde aynı 5 soruyu tekrar cevaplarsın ve işe yarayıp yaramadığını kendi verinle görürsün.</p></div>
+<p>Kısa bir test, sana göre bir plan ve her biri tek bir araç öğreten 5 dakikalık dersler. CBT, ACT ve öz-şefkat araştırmalarından gelen teknikler.</p>
+<div class="card"><h3>İşe yarayıp yaramadığını ölçüyoruz</h3><p class="mute" style="margin:0">Başta 5 soruluk bir taban ölçüm alınır. Her derste önce/sonra puan, ertesi gün “uyguladın mı?” sorusu gelir. 7. günde aynı 5 soruyu tekrar cevaplarsın ve işe yarayıp yaramadığını kendi verinle görürsün.</p></div>
 <div class="row"><button class="btn" data-act="quiz">Teste başla</button><span class="mute">Yaklaşık 2 dakika</span></div>
 ${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':'<div class="card"><h3>Uygulama gibi kullan</h3><p class="mute" style="margin:0">iPhone: Safari’de Paylaş → Ana Ekrana Ekle. Android: Chrome menüsü → Ana ekrana ekle. Böylece her gün tek dokunuşla açılır ve ilerlemen kaybolmaz.</p></div>'}
 <p class="foot">Eğitim amaçlı bir modeldir, terapi değildir. Verilerin sadece bu cihazda, bu tarayıcıda tutulur.</p>`}
@@ -275,7 +275,7 @@ function vMeasure(){
  else{const dp=S.base.v[p]-last.v[p];
   if(dp>=1&&(rate??0)>=50)v=`${TR[p].n} puanın ${dp} basamak düştü ve araçların yarısından fazlasını uyguladın. Bu, etkinin derslerden gelmiş olabileceğini düşündürüyor. Yine de tek kişilik, kontrol grubu olmayan bir ölçüm: iyi bir hafta da aynı sonucu verebilir.`;
   else if(dp>=1)v=`${TR[p].n} puanın düştü ama araçları az uyguladın. Değişim büyük ihtimalle başka bir şeyden: daha sakin bir hafta ya da kötü bir haftanın ardından olağan dönüş.`;
-  else v=`${TR[p].n} alanında değişim yok. Bu uygulamaların dürüst sınırı bu: dersi okumak tek başına bir şey değiştirmiyor, etki tamamen gerçek hayatta uygulamaya bağlı. ${rate!=null&&rate<50?'Uygulama oranın düşük; önce bir aracı her gün kullanmayı dene.':''}`}
+  else v=`${TR[p].n} alanında değişim yok. Bu yöntemin dürüst sınırı bu: dersi okumak tek başına bir şey değiştirmiyor, etki tamamen gerçek hayatta uygulamaya bağlı. ${rate!=null&&rate<50?'Uygulama oranın düşük; önce bir aracı her gün kullanmayı dene.':''}`}
  h+=`<div class="card verdict"><h3>Yorum</h3><p style="margin:0">${v}</p></div>`;
  const sum=summary();
  h+=`<div class="card"><h3>Sonucunu paylaş</h3><p class="mute">Deneme grubundaysan bu özeti gönder; isim ya da yazdığın metinler gitmez, sadece puanlar.</p><div class="row"><button class="btn sm" data-act="share">Özeti kopyala</button><a class="btn ghost sm" style="text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(sum)}">WhatsApp ile gönder</a></div></div>`;
