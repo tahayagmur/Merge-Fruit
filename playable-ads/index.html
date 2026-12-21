@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playable ads for mobile games | TamgaStudio</title>
+<meta name="description" content="Try three playable ads in your browser. TamgaStudio builds playables for mobile game studios and UA agencies, exported for AppLovin, Unity, Google, Meta and Mintegral. Pilot from $490.">
+<link rel="canonical" href="https://tamgastudio.com/playable-ads/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamgastudio.com/playable-ads/">
+<meta property="og:title" content="Play the ad before you buy it">
+<meta property="og:description" content="Three playable ads you can try right now, each around 12 KB.">
+<meta property="og:image" content="https://tamgastudio.com/tamga-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0c0d;--pan:#111618;--line:#223033;--txt:#e8eff0;--mut:#9fb0b3;--acc:#00e58c;--acc-ink:#02170e;--warn:#ffcf5a;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--sans:'Space Grotesk',system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}
+body{background:var(--bg);color:var(--txt);font:400 1.05rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--warn);outline-offset:3px;border-radius:4px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(10,12,13,.94);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--txt);text-decoration:none;font-size:1.05rem}
+.logo img{width:28px;height:28px;object-fit:cover;border-radius:6px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:var(--mut);text-decoration:none;font-size:.95rem;padding:10px 0}
+nav a:hover{color:var(--txt)}
+.btn{display:inline-block;background:var(--acc);color:var(--acc-ink);font:700 1rem/1.2 var(--sans);text-decoration:none;padding:15px 24px;border-radius:10px;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#4cf5b2}
+nav .btn{color:var(--acc-ink);padding:10px 16px;font-size:.92rem}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(32px,6vh,68px) 0 72px}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:.98;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.lead{margin:22px 0 30px;color:var(--mut);font-size:1.15rem;max-width:33em}
+.acts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:stretch;justify-content:center}
+.phone{width:min(300px,74vw);aspect-ratio:9/18.4;border-radius:38px;background:#000;border:9px solid #1d2628;overflow:hidden;position:relative;box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tabs{display:grid;gap:8px}
+.tabs button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;text-align:left;background:var(--pan);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:12px 14px;font:500 .98rem/1.25 var(--sans);cursor:pointer}
+.tabs button span{font:400 .8rem var(--mono);color:var(--mut);white-space:nowrap}
+.tabs button:hover{color:var(--txt)}
+.tabs button[aria-pressed=true]{border-color:var(--acc);color:var(--txt);background:#0e211a}
+.log{flex:1;min-height:170px;background:#060809;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:400 .8rem/1.75 var(--mono);overflow:hidden;display:flex;flex-direction:column}
+.log b{color:var(--mut);font-weight:400;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.log ol{list-style:none;flex:1;overflow:hidden;min-height:0}
+.log li{display:flex;gap:9px;white-space:nowrap}
+.log time{color:#6f8286;min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+.log .hot{color:var(--acc)}.log .cta{color:var(--warn);font-weight:700}
+section{padding:clamp(52px,8vh,88px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.1;letter-spacing:-.02em;text-wrap:balance;max-width:18em}
+.sub{color:var(--mut);max-width:40em;margin:14px 0 32px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.98rem}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:.9rem;background:var(--pan)}
+tr:last-child td{border-bottom:0}
+td code{font:400 .86rem var(--mono);color:var(--acc);white-space:nowrap}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:34px}
+.steps li{counter-increment:s;border-top:2px solid var(--line);padding-top:16px}
+.steps li:nth-child(-n+2){border-color:var(--acc)}
+.steps li::before{content:counter(s);font:700 .95rem var(--mono);color:var(--mut)}
+.steps h3{font-size:1.12rem;margin:6px 0 6px}.steps p{color:var(--mut);font-size:1rem}
+.steps em{font-style:normal;color:var(--acc);font-size:.92rem;font-weight:500}
+.price{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:34px;align-items:start}
+.p{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:26px}
+.p.main{border-color:var(--acc)}
+.p h3{font-size:1.12rem;font-weight:500}.p strong{display:block;font-size:2.6rem;line-height:1.1;letter-spacing:-.03em;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.p small{color:var(--mut);font-size:.95rem}.p ul{margin:18px 0 0 1.1em;color:var(--mut)}.p li{margin:7px 0}.p li::marker{color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+.two h3{font-size:1.15rem;margin-bottom:10px}.two p+p{margin-top:12px}.two p{color:var(--mut)}
+.games{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;list-style:none}
+.games a{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--txt);text-decoration:none}.games a:hover{border-color:var(--acc)}
+form{display:grid;gap:16px;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,30px)}
+label{display:grid;gap:6px;font-weight:500;font-size:.98rem}
+input,textarea{font:400 1rem/1.4 var(--sans);color:var(--txt);background:#0a0e0f;border:1px solid #3a4b4f;border-radius:8px;padding:13px;width:100%}
+textarea{resize:vertical;min-height:96px}
+::placeholder{color:#7f9296}
+.ok{display:none;background:#0e211a;border:1px solid var(--acc);border-radius:10px;padding:14px 16px}
+.ok.on{display:block}
+form p{color:var(--mut);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.95rem}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (max-width:920px){.hero{grid-template-columns:minmax(0,1fr);padding-top:30px}.steps{grid-template-columns:1fr 1fr}.price,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){nav a:not(.btn){display:none}.stage{grid-template-columns:minmax(0,1fr)}.side{order:-1;display:contents}.tabs{order:1;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{flex-direction:column;gap:2px;padding:11px 12px}.phone{order:2;justify-self:center;width:auto;height:min(620px,74svh)}.log{order:3;min-height:180px}.steps{grid-template-columns:1fr}.lead{margin:18px 0 24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="../en.html"><img src="../tamga-logo.jpg" alt="">TamgaStudio</a>
+<nav><a href="#specs">Networks</a><a href="#price">Price</a><a class="btn" href="#start">Get a free prototype</a></nav></div></header>
+
+<main>
+<div class="w hero">
+  <div>
+    <h1>Play the ad before you buy it</h1>
+    <p class="lead">TamgaStudio builds playable ads for mobile games. These three are real playables running in your browser. Pick one, play it, and watch each tap show up in the log.</p>
+    <div class="acts"><a class="btn" href="#start">Get a free prototype</a><a href="#price">Pilot from $490</a></div>
+  </div>
+  <div class="stage">
+    <div class="phone"><iframe id="f" title="Playable ad demo" allow="autoplay"></iframe></div>
+    <div class="side">
+      <div class="tabs" role="group" aria-label="Choose a demo">
+        <button aria-pressed="true" data-d="gate-run">Gate Run <span></span></button>
+        <button aria-pressed="false" data-d="tap-out">Tap Out <span></span></button>
+        <button aria-pressed="false" data-d="colour-pour">Colour Pour <span></span></button>
+      </div>
+      <div class="log" aria-live="off"><b>Event log</b><ol id="log"></ol></div>
+    </div>
+  </div>
+</div>
+
+<section id="specs"><div class="w">
+  <h2>One concept, five network builds</h2>
+  <p class="sub">Every network wants a different file and a different store tap. You get one build per network, checked against its published rules. Our demos weigh about 12 KB, so your art has room.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Network</th><th>File</th><th>Size limit</th><th>Store tap</th></tr></thead>
+    <tbody>
+      <tr><td>AppLovin</td><td>Single HTML</td><td>5 MB</td><td><code>mraid.open()</code></td></tr>
+      <tr><td>Unity Ads</td><td>Single HTML</td><td>5 MB</td><td><code>mraid.open()</code></td></tr>
+      <tr><td>Google Ads</td><td>ZIP</td><td>5 MB</td><td><code>ExitApi.exit()</code></td></tr>
+      <tr><td>Meta</td><td>Single HTML or ZIP</td><td>2 MB HTML, 5 MB ZIP</td><td><code>FbPlayableAd.onCTAClick()</code></td></tr>
+      <tr><td>Mintegral</td><td>HTML or ZIP</td><td>5 MB</td><td><code>window.install()</code></td></tr>
+    </tbody></table></div>
+  <p class="sub" style="margin:16px 0 0">Networks change these rules. We check the current version when your project starts and test each file in the network's own preview tool before you receive it.</p>
+</div></section>
+
+<section id="how"><div class="w">
+  <h2>You see your own game as a playable before you pay</h2>
+  <ol class="steps">
+    <li><h3>Send your store link</h3><p>We play your game and pick the one moment that explains it fastest.</p><em>Free</em></li>
+    <li><h3>Get a prototype</h3><p>A 15-second version of your core loop with placeholder art. It opens from a link.</p><em>Free, five studios a month</em></li>
+    <li><h3>Decide</h3><p>If you like it, we finish it with your art, sound and end card.</p></li>
+    <li><h3>Launch</h3><p>You receive one file per network, two variations to test, and the source code.</p></li>
+  </ol>
+</div></section>
+
+<section id="price"><div class="w">
+  <h2>Launch prices</h2>
+  <p class="sub">We have shipped browser games, and playable ads are a new service for us. That is why the prototype is free and the first projects cost less.</p>
+  <div class="price">
+    <div class="p main"><h3>Pilot playable</h3><strong>$490</strong><small>One concept, once per studio</small>
+      <ul><li>Builds for all five networks</li><li>Two variations, for example a different hook or end card</li><li>One round of changes</li><li>Source code is yours</li></ul></div>
+    <div class="p"><h3>Four-pack</h3><strong>$2,400</strong><small>Four concepts, $600 each</small>
+      <ul><li>Everything in the pilot</li><li>Two rounds of changes per concept</li><li>Delivered one by one</li></ul></div>
+    <div class="p"><h3>Agency white label</h3><strong>$390</strong><small>Per client brand</small>
+      <ul><li>Coupon mini-game for online stores</li><li>Your client's logo, products and code</li><li>Our name stays off it</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="w two">
+  <div><h3>When you should not hire us</h3>
+    <p>If all your spend is on AppLovin, ask your account manager first. AppLovin says its in-house team can make playables for its customers at no extra charge.</p>
+    <p>We are useful when you run several networks, want to own the source, or need more concepts than your in-house team has time for.</p>
+    <p>We only show gameplay that exists in your game. In November 2026 the UK advertising regulator banned four game ads that did not.</p></div>
+  <div><h3>Games we have built</h3>
+    <p>All of these run in the browser, so you can judge how they feel on your own phone.</p>
+    <ul class="games"><li><a href="../omnimerge/">OmniMerge</a></li><li><a href="../colorflow/">Color Flow</a></li><li><a href="../typerush/">TypeRush</a></li><li><a href="../merge-fruit/">Merge Fruit</a></li><li><a href="../double-cross/">Double Cross</a></li><li><a href="../glitch/">Glitch</a></li></ul></div>
+</div></section>
+
+<section id="start"><div class="w two">
+  <div><h2>Send a store link, get a prototype</h2>
+    <p style="margin-top:16px">We reply within two working days with a concept for your game, or we tell you we are not the right fit.</p>
+    <p>Prefer email? Write to <a href="mailto:ceo@bionests.com?subject=Playable%20prototype">ceo@bionests.com</a>.</p></div>
+  <form action="https://formsubmit.co/ceo@bionests.com" method="POST">
+    <div class="ok" id="ok" role="status">Thanks, your message is in. We reply within two working days.</div>
+    <input type="hidden" name="_subject" value="Playable prototype request">
+    <input type="hidden" name="_next" value="https://tamgastudio.com/playable-ads/?sent=1#start">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Work email<input type="email" name="email" required autocomplete="email" placeholder="you@studio.com"></label>
+    <label>App Store or Google Play link<input type="url" name="store_link" required placeholder="https://play.google.com/store/apps/details?id="></label>
+    <label>Networks you run (optional)<textarea name="message" placeholder="AppLovin and Meta, about 10 new creatives a month"></textarea></label>
+    <button class="btn" type="submit">Request a free prototype</button>
+    <p>We use your email only to reply. <a href="../privacy-policy.html">Privacy policy</a></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="w"><span>TamgaStudio, Turkey</span><span><a href="../en.html">Studio home</a> · <a href="../terms.html">Terms</a> · <a href="../privacy-policy.html">Privacy</a></span></div></footer>
+<script>
+(function(){
+ var f=document.getElementById('f'),log=document.getElementById('log'),bt=[].slice.call(document.querySelectorAll('.tabs button')),cur='gate-run';
+ var N={ready:'ready',first_tap:'first tap',level_start:'level start',gate:'gate',block_out:'block out',blocked:'blocked',pour:'pour',tube_done:'tube done',win:'win',fail:'fail',retry:'retry',cta_click:'store tap'};
+ function add(e,t,d){var li=document.createElement('li'),tm=document.createElement('time'),s=document.createElement('span');tm.textContent=(t/1000).toFixed(1)+'s';s.textContent=(N[e]||e)+(d?'  '+d:'');if(e==='cta_click')s.className='cta';else if(/win|first_tap|tube_done/.test(e))s.className='hot';li.append(tm,s);log.appendChild(li);while(log.children.length>13)log.removeChild(log.firstChild)}
+ addEventListener('message',function(m){if(m.source!==f.contentWindow||!m.data||m.data.pa!==1||m.data.id!==cur)return;add(String(m.data.e),+m.data.t||0,m.data.d==null?'':String(m.data.d).slice(0,24))});
+ bt.forEach(function(b){b.onclick=function(){cur=b.dataset.d;bt.forEach(function(q){q.setAttribute('aria-pressed',q===b)});log.textContent='';f.src='demos/'+cur+'.html'};
+  fetch('demos/'+b.dataset.d+'.html').then(function(r){return r.blob()}).then(function(q){b.querySelector('span').textContent=(q.size/1024).toFixed(0)+' KB'}).catch(function(){})});
+ var h=new URLSearchParams(location.search).get('demo'),s=bt.filter(function(b){return b.dataset.d===h})[0]||bt[0];s.click();
+ if(/[?&]sent=1/.test(location.search))document.getElementById('ok').classList.add('on');
+})();
+</script>
+</body></html>

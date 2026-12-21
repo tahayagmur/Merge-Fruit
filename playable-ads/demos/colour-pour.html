@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Colour Pour – playable ad demo</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;touch-action:none;background:#25104f;font-family:"Arial Rounded MT Bold","Nunito","Trebuchet MS",system-ui,sans-serif}
+canvas{position:absolute;inset:0;display:block}
+button{font:inherit;border:0;cursor:pointer}
+#pa-bar{position:absolute;right:10px;top:10px;z-index:5;padding:9px 15px;border-radius:99px;font-size:13px;font-weight:800;color:#3a2600;background:#ffd23f;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+#pa-end{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:rgba(30,10,72,.86);opacity:0;pointer-events:none;transition:opacity .35s}
+#pa-end.on{opacity:1;pointer-events:auto}
+#pa-end h1{font-size:clamp(28px,10vw,46px);line-height:1.02;color:#fff;text-wrap:balance;transform:scale(.7);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+#pa-end.on h1{transform:none}
+#pa-end p{color:rgba(255,255,255,.88);font-size:clamp(14px,4.2vw,18px);max-width:18em;text-wrap:balance}
+#pa-cta{margin-top:10px;padding:17px 40px;border-radius:18px;font-size:clamp(19px,5.6vw,24px);font-weight:900;color:#3a2600;background:#ffd23f;box-shadow:0 6px 0 rgba(0,0,0,.28);animation:pls 1.1s ease-in-out infinite}
+#pa-again{background:none;color:rgba(255,255,255,.85);font-size:15px;padding:10px 16px;text-decoration:underline;text-underline-offset:4px}
+@keyframes pls{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#pa-cta{animation:none}}
+
+#pa-note{position:absolute;left:12px;right:12px;bottom:14px;z-index:12;padding:12px 14px;border-radius:12px;background:#0b0d10;color:#e6edf3;font:600 13px/1.35 system-ui,sans-serif;text-align:center;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
+#pa-note.on{opacity:1;transform:none}
+
+</style></head><body>
+<canvas id="c"></canvas>
+<button id="pa-bar">Get it</button>
+<div id="pa-end"><h1></h1><p></p><button id="pa-cta">Get the game</button><button id="pa-again">Try again</button></div>
+<div id="pa-note">CTA fired. In the live ad this opens your store page.</div>
+<script>(function(){
+var P=window.PA={id:'colour-pour',net:'preview',t0:performance.now(),muted:false,ended:false};
+var IOS='https://apps.apple.com/app/idXXXXXXXXX',AND='https://play.google.com/store/apps/details?id=XXXXXXXX';
+P.url=/iphone|ipad|ipod|macintosh/i.test(navigator.userAgent)?IOS:AND;
+P.ev=function(e,d){
+try{if(parent!==window)parent.postMessage({pa:1,id:P.id,e:e,t:Math.round(performance.now()-P.t0),d:d==null?null:d},'*')}catch(x){}
+};
+P.cta=function(){P.ev('cta_click');
+var n=document.getElementById('pa-note');n.className='on';clearTimeout(P.nt);P.nt=setTimeout(function(){n.className=''},2200);
+};
+P.start=function(fn){
+var done=false;function go(){if(done)return;done=true;P.ev('ready');fn()}
+go();
+};
+var AC,first=true;
+addEventListener('pointerdown',function(){if(first){first=false;P.ev('first_tap')}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}},true);
+document.addEventListener('visibilitychange',function(){P.muted=document.hidden});
+P.snd=function(f,d,t,v,to){if(!AC||P.muted)return;var o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t||'triangle';o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(v||.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)};
+P.end=function(win,title,sub,again){
+if(P.ended)return;P.ended=true;P.ev(win?'win':'fail');
+var e=document.getElementById('pa-end');
+e.querySelector('h1').textContent=title;e.querySelector('p').textContent=sub;
+var r=document.getElementById('pa-again');r.style.display=again?'':'none';
+r.onclick=function(){e.className='';P.ended=false;P.ev('retry');again()};
+e.className='on';
+(win?[523,659,784,1047]:[392,330,262]).forEach(function(f,i){setTimeout(function(){P.snd(f,.25,'triangle',.12)},i*110)});
+};
+P.fit=function(c,draw){function f(){var d=Math.min(devicePixelRatio||1,2.5),w=innerWidth,h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';P.W=w;P.H=h;P.D=d;draw&&draw()}addEventListener('resize',f);f()};
+document.getElementById('pa-cta').onclick=P.cta;document.getElementById('pa-bar').onclick=P.cta;
+})();
+</script>
+<script>(function(){
+var c=document.getElementById('c'),x=c.getContext('2d'),COL=['#ff4d6d','#ffd23f','#2ec4ff'],DK=['#c21d45','#d79a00','#0b86c4'],CAP=4;
+var L=[[0,1,0,2],[2,0,1,1],[1,2,2,0],[],[]],T,sel,st,an,last=0,parts=[],mv,hint;
+function reset(){T=L.map(function(a){return a.slice()});sel=-1;st='play';an=null;mv=0;hint=0}
+function top(a){return a[a.length-1]}
+function run(a){var k=0,t=top(a);for(var i=a.length;i--&&a[i]===t;)k++;return k}
+function can(i,j){return i!==j&&T[i].length&&T[j].length<CAP&&(!T[j].length||top(T[j])===top(T[i]))}
+function full(a){return a.length===CAP&&run(a)===CAP}
+function won(){return T.every(function(a){return!a.length||full(a)})}
+function solve(s){var q=[[s,[]]],seen={};while(q.length){var u=q.shift(),S=u[0],k=S.map(String).sort().join('|');if(seen[k])continue;seen[k]=1;if(S.every(function(a){return!a.length||full(a)}))return u[1];for(var i=0;i<5;i++)for(var j=0;j<5;j++){var a=S[i],b=S[j];if(i===j||!a.length||b.length>=CAP||(b.length&&top(a)!==top(b))||full(a))continue;if(!b.length&&run(a)===a.length)continue;var n=S.map(function(z){return z.slice()}),m=Math.min(run(a),CAP-b.length);while(m--)n[j].push(n[i].pop());q.push([n,u[1].concat([[i,j]])])}}return null}
+var geo;
+function lay(){var W=PA.W,H=PA.H,w=Math.min(W*.155,H*.105),h=w*3.5,g=w*.32;var rows=[[0,1,2],[3,4]],p=[],y0=H*.235+(H*.70-(h*2+w*.95))/2;rows.forEach(function(r,ri){var tw=r.length*w+(r.length-1)*g*1.8;r.forEach(function(i,k){p[i]={x:(W-tw)/2+k*(w+g*1.8),y:y0+ri*(h+w*.95)}})});geo={w:w,h:h,p:p,u:(h-w*.42)/CAP}}
+function tube(i,t){var g=geo,p=g.p[i],lift=sel===i?g.w*.32:0,X=p.x,Y=p.y-lift,w=g.w,h=g.h,r=w*.48,a=T[i],n=a.length;
+x.fillStyle='rgba(8,4,40,.35)';x.beginPath();x.ellipse(p.x+w/2,p.y+h+w*.1,w*.5,w*.13,0,0,7);x.fill();
+x.save();x.beginPath();x.roundRect(X+w*.06,Y,w*.88,h-w*.05,[w*.08,w*.08,r,r]);x.clip();x.fillStyle='rgba(255,255,255,.10)';x.fillRect(X,Y,w,h);
+var by=Y+h,f=an&&an.i===i?an.k:0,to=an&&an.j===i?an.k:0;
+function seg(k,amt,col){var yb=by-(k)*g.u,hh=g.u*amt;x.fillStyle=COL[col];x.fillRect(X,yb-hh-1,w,hh+2);return yb-hh}
+var ty=by,tc=-1;for(var k=0;k<n;k++){var amt=(an&&an.i===i&&k>=n-an.m)?Math.max(0,Math.min(1,(1-f)*an.m-(k-(n-an.m)))):1;if(amt<=0)continue;ty=seg(k,amt,a[k]);tc=a[k]}
+if(an&&an.j===i)for(k=0;k<an.m;k++){amt=Math.max(0,Math.min(1,to*an.m-k));if(amt<=0)continue;ty=seg(n+k,amt,an.c);tc=an.c}
+if(tc>=0){x.fillStyle=COL[tc];x.beginPath();x.moveTo(X,ty+2);for(k=0;k<=8;k++)x.lineTo(X+w*k/8,ty+Math.sin(t*3+k*.9+i)*w*.025);x.lineTo(X+w,ty+2);x.fill();x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(X+w/2,ty,w*.44,w*.07,0,0,7);x.fill()}
+x.fillStyle='rgba(255,255,255,.28)';x.fillRect(X+w*.17,Y+w*.2,w*.1,h-w*.8);x.restore();
+x.lineWidth=Math.max(2.5,w*.06);x.strokeStyle=full(a)?'#fff':'rgba(255,255,255,.62)';x.beginPath();x.moveTo(X+w*.02,Y);x.lineTo(X+w*.02,Y+h-r);x.arcTo(X+w*.02,Y+h,X+w/2,Y+h,r);x.arcTo(X+w*.98,Y+h,X+w*.98,Y+h-r,r);x.lineTo(X+w*.98,Y);x.stroke();
+x.beginPath();x.roundRect(X-w*.07,Y-w*.09,w*1.14,w*.16,w*.08);x.fillStyle='rgba(255,255,255,.85)';x.fill();
+if(full(a)&&!an){x.fillStyle='#fff';x.beginPath();x.arc(X+w/2,Y-w*.02,w*.27,0,7);x.fill();x.strokeStyle=DK[a[0]];x.lineWidth=w*.08;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(X+w*.38,Y-w*.02);x.lineTo(X+w*.47,Y+w*.08);x.lineTo(X+w*.64,Y-w*.12);x.stroke()}}
+function draw(t,dt){var W=PA.W,H=PA.H;lay();x.setTransform(PA.D,0,0,PA.D,0,0);
+var g=x.createRadialGradient(W/2,H*.45,10,W/2,H*.5,Math.max(W,H)*.75);g.addColorStop(0,'#6a35c9');g.addColorStop(1,'#25104f');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.fillStyle='rgba(255,255,255,.12)';for(var i=0;i<26;i++){x.beginPath();x.arc(W*((i*.61)%1),H*(1-((i*.17+t*(.01+i%4*.006))%1)),1.5+i%3,0,7);x.fill()}
+x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.font='900 '+Math.min(30,W*.075)+'px "Arial Rounded MT Bold",system-ui';x.fillText(sel>=0?'Now tap where to pour':'One colour per tube',W/2,H*.145);
+for(i=0;i<5;i++)tube(i,t);
+if(an){var a=geo.p[an.i],b=geo.p[an.j],w=geo.w,sx=a.x+w/2,sy=a.y-w*.34,ex=b.x+w/2,ey=b.y+geo.h-(T[an.j].length+an.k*an.m)*geo.u,q=Math.min(1,an.k*4),q2=Math.max(0,(an.k-.8)*5),up=Math.min(sy,b.y)-w*.7;x.strokeStyle=COL[an.c];x.lineWidth=w*.2;x.lineCap='round';x.beginPath();for(k=0;k<=20;k++){var u=q2+(q-q2)*k/20,X=(1-u)*(1-u)*sx+2*u*(1-u)*(sx+ex)/2+u*u*ex,Y=(1-u)*(1-u)*sy+2*u*(1-u)*up+u*u*(b.y-w*.1);k?x.lineTo(X,Y):x.moveTo(X,Y)}if(q>=1)x.lineTo(ex,ey);x.stroke();
+an.k+=dt*(2.6/Math.sqrt(an.m));if(an.k>=1){for(var k=an.m;k--;)T[an.j].push(T[an.i].pop());var j=an.j;an=null;if(full(T[j])){var p=geo.p[j];for(k=0;k<22;k++)parts.push({x:p.x+geo.w/2,y:p.y,vx:(Math.random()-.5)*380,vy:-120-Math.random()*300,l:1,c:COL[T[j][0]],r:3+Math.random()*4});PA.snd(660,.3,'triangle',.13,990);PA.ev('tube_done')}
+if(!won()&&!solve(T)){st='done';setTimeout(function(){PA.end(false,'Stuck!','Keep one tube free next time.',reset)},500)}else if(won()){st='done';setTimeout(function(){PA.end(true,'Perfect pour!','Solved in '+mv+' moves. This button opens your store page.',reset)},800)}}}
+hint+=dt;if(st==='play'&&!an&&mv<1&&hint>1.2){var s=solve(T);if(s&&s[0]){var ti=sel<0?s[0][0]:s[0][1],hp=geo.p[ti],hx=hp.x+geo.w*.6,hy=hp.y+geo.h*.55+Math.sin(t*6)*5;x.fillStyle='#fff';x.strokeStyle='#25104f';x.lineWidth=3;x.beginPath();x.arc(hx,hy,geo.w*.24,0,7);x.fill();x.stroke();x.strokeStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(hx,hy,geo.w*(.28+((t*1.4)%1)*.35),0,7);x.stroke()}}
+for(i=parts.length;i--;){var p2=parts[i];p2.x+=p2.vx*dt;p2.y+=p2.vy*dt;p2.vy+=700*dt;p2.l-=dt*1.3;if(p2.l<=0){parts.splice(i,1);continue}x.globalAlpha=p2.l;x.fillStyle=p2.c;x.beginPath();x.arc(p2.x,p2.y,p2.r,0,7);x.fill()}x.globalAlpha=1}
+function hit(X,Y){for(var i=0;i<5;i++){var p=geo.p[i],m=geo.w*.22;if(X>p.x-m&&X<p.x+geo.w+m&&Y>p.y-m*2&&Y<p.y+geo.h+m)return i}return -1}
+c.addEventListener('pointerdown',function(e){if(st!=='play'||an)return;var i=hit(e.clientX,e.clientY);if(i<0){sel=-1;return}
+if(sel<0){if(T[i].length&&!full(T[i])){sel=i;PA.snd(440,.08,'sine',.12)}return}
+if(can(sel,i)){an={i:sel,j:i,k:0,c:top(T[sel]),m:Math.min(run(T[sel]),CAP-T[i].length)};mv++;PA.snd(300,.4,'sine',.1,620);PA.ev('pour','move '+mv);sel=-1}
+else{if(sel!==i)PA.snd(180,.15,'sawtooth',.07);sel=sel===i?-1:(T[i].length&&!full(T[i])?i:-1)}});
+function tick(ms){var t=ms/1000,dt=Math.min(.04,t-last||0);last=t;draw(t,dt);requestAnimationFrame(tick)}
+PA.fit(c);reset();PA.start(function(){requestAnimationFrame(tick)});
+window.__t={state:function(){return{st:st,mv:mv,busy:!!an}},plan:function(){return solve(T)},pos:function(i){return[geo.p[i].x+geo.w/2,geo.p[i].y+geo.h/2]}};
+})();
+</script>
+</body></html>
