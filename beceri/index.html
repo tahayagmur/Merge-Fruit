@@ -61,6 +61,7 @@ textarea{min-height:92px;resize:vertical}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .stats .card{margin:0;padding:14px}.stats b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1}
 .verdict{border-left:5px solid var(--cor)}
+.sos{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--band);color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:16px}.sos .btn{background:var(--apr);color:#1d1a33}.sug{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.sug button{border:1px dashed var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:8px 12px;min-height:40px;font:14px Inter,sans-serif;cursor:pointer;text-align:left}.sug button:hover{color:var(--ink);border-color:var(--cor)}.crisis{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
 .foot{margin-top:28px;font-size:13px;color:var(--mute)}
 @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.orb,.bar i{transition:none!important}}
@@ -171,6 +172,8 @@ const L=[
  I('Bu hafta','',[['act','Bu değere doğru tek küçük adım','Oğlumla bir akşam ekransız proje']]),
  K('Pusulam: {val}. Bu haftaki adımım: {act}.')]}
 ];
+const SUG={task:['E-postalara dönmek','Raporu bitirmek','Spor salonuna gitmek'],step:['Dosyayı açıp başlığı yazmak','Spor çantasını kapının önüne koymak','İlk e-postayı açmak'],when:['sabah kahvemi masaya koyduğumda','öğle yemeğinden döndüğümde','bilgisayarı açtığımda'],then:['ilk paragrafı yazacağım','10 dakika bu işe bakacağım','ilk adımı yapacağım'],obs:['telefonu elime almak','yorgun hissetmek','birinin araya girmesi'],fix:['telefonu diğer odaya koyacağım','sadece 2 dakika yapacağım','yarım saat sonrasına yeni saat koyacağım'],ok:['Ana noktalar yazılı, biçim sonra','Yazım hatası yok, gerisi yeterli','Bir kişi okuyup anlayabiliyor'],fr:['Herkesin başına gelir, şimdi küçük bir yerden başla','Kendine bu kadar yüklenme, yarın yeni bir gün'],self:['Herkesin başına gelir, şimdi küçük bir yerden başlıyorum','Kendime yüklenmeyi bırakıp 2 dakika başlıyorum'],wor:['İşle ilgili bir belirsizlik','Para','Bir yakınımla ilgili bir konu'],no:['Başkalarının kararı','Sonucun ne olacağı','Zamanlama'],yes:['Kendi hazırlığım','Bir mesaj atmak','B planı yapmak'],act:['Kısa bir takip mesajı atmak','10 dakika hazırlık yapmak','Bir kişiye danışmak'],wt:['18:30, balkonda','Akşam yemeğinden sonra 15 dk','İşten dönüşte servis yolunda'],acts:['Kısa yürüyüş, masayı toplamak, bir arkadaşa mesaj','Sevdiğim bir şarkı, duş, 10 dk kitap'],pick:['17:00’de 10 dakika yürüyüş','Öğleden sonra masayı toplamak'],dr:['Uzun toplantılar, gece ekran, şekerli atıştırmalık'],fi:['Gün ışığı, kısa yürüyüş, sevdiğim biriyle konuşma'],sw:['Toplantıdan sonra 5 dakika dışarı çıkmak','Yatmadan 30 dk önce telefonu bırakmak'],trig:['Sözümün kesilmesi','Eleştirilmek','Planın son anda değişmesi'],cue:['Kalemi masaya bırakmak','Ellerimi dizime koymak','Telefonu ters çevirmek'],ev:['Eşim plan değiştirdi, sert cevap verdim','Başvurum reddedildi','Toplantıda eleştirildim'],em:['yorgun, değersizleşmiş','endişeli, kontrolü kaybetmiş','kırgın, yalnız'],th:['Beni hiç dinlemiyor','Hep ben uğraşıyorum','Yine beceremeyeceğim'],story:['Yeterince iyi değilim','Hep böyle oluyor'],k1:['Başka etkenler de vardı'],k2:['Hayır, bir sonraki farklı olabilir'],k3:['Hayır, sadece bu konuyu etkiliyor'],nw:['Bu sefer olmadı, nedenlerinin bir kısmı benim dışımdaydı; bir sonrakinde şunu farklı yapacağım:'],kind:['Bugün yeterince yaptım, dinlenmeyi hak ediyorum','Bir mola verip sonra devam edeceğim'],why:['Çünkü bana kim olduğumu hatırlatıyor','Çünkü çocuklarıma örnek olmak istiyorum']};
+const SOS=[{id:'gergin',l:'Çok gerginim',tool:'Fizyolojik iç çekiş',s:B('60 saniye nefes','İki kısa alış, bir uzun veriş. Küreyi takip et.',SIGH,5)},{id:'tepki',l:'Birine sert tepki vermek üzereyim',tool:'DUR',s:B('Önce dur','Cevap vermeden önce 3 kutu nefes. Sonra bilerek seç.',BOX,3)},{id:'baslama',l:'Bir işe başlayamıyorum',tool:'2 dakika kapısı',s:TM('Sadece 2 dakika','En küçük fiziksel ilk hareketi yap. Süre bitince bırakmakta özgürsün.',120)},{id:'kafa',l:'Kafam durmuyor',tool:'Kutu nefes',s:B('Kutu nefes','4 al, 4 tut, 4 ver, 4 tut. Dikkatini sadece sayıya ver.',BOX,4)}];
 const LB=Object.fromEntries(L.map(l=>[l.id,l]));
 const PICK=[
  {q:'Şu an en çok ne zorluyor?',o:[['Başlamak, bitirmek, ertelemek',{erteleme:3}],['Zihnimin hiç susmaması, gerginlik',{stres:3}],['Sürekli yorgun ve isteksiz olmak',{enerji:3}],['Sonradan pişman olduğum tepkiler',{tepki:3}],['Aksiliklerden sonra toparlanamamak',{toparlanma:3}]]},
@@ -243,7 +246,8 @@ function vToday(){
  const t=today(),dt=Object.values(S.done).filter(d=>d.date===t).length;
  const pend=Object.entries(S.done).find(([,d])=>d.date<t&&d.applied==null);
  const next=S.plan.filter(id=>!S.done[id]);
- let h='';
+ let h=`<div class="sos"><div><b style="font-family:Fraunces,serif;font-size:19px">Şu an zor mu?</b><div style="opacity:.85;font-size:14px">Ders sırası beklemeden 60 saniyelik araç.</div></div><button class="btn sm" data-act="sos">Hemen</button></div>`;
+ if(S.cur&&LB[S.cur.lid]&&!S.done[S.cur.lid])h+=`<div class="card verdict"><p class="mute" style="margin:0">Yarım kalan ders</p><h3>${LB[S.cur.lid].ti}</h3><button class="btn sm" data-act="start" data-id="${S.cur.lid}">Kaldığın yerden devam et</button></div>`;
  if(pend){const l=LB[pend[0]];h+=`<div class="card verdict"><p class="mute" style="margin:0">Önceki ders: ${l.tool}</p><h3>Gerçek hayatta uyguladın mı?</h3><div class="chips">${[['Evet',1],['Kısmen',.5],['Hayır',0]].map(x=>`<button class="opt" data-act="applied" data-id="${pend[0]}" data-v="${x[1]}">${x[0]}</button>`).join('')}</div></div>`}
  const ds=daysSince(S.base.date);
  if(ds>=7&&!S.re.some(r=>daysSince(r.date)<7))h+=`<div class="card verdict"><h3>7 gün doldu</h3><p class="mute">Taban ölçümü tekrarlama zamanı. Asıl cevap burada.</p><button class="btn sm" data-act="retest">Tekrar ölç</button></div>`;
@@ -293,7 +297,7 @@ function vLesson(){
  if(st>n){const c=l.s.find(s=>s.t==='commit');return `<h1>Ders tamam</h1><div class="commit">${fill(c.tpl,l.id)}</div><p class="mute" style="margin-top:14px">Puanın ${S.done[l.id].pre} → ${S.done[l.id].post}. Asıl soru yarın: bunu gerçekten uyguladın mı?</p><button class="btn" data-act="tab" data-v="today">Bugüne dön</button>`}
  const s=l.s[st];let ok=true;
  if(s.t==='text')h+=`<h2>${s.h}</h2><p>${fill(s.p,l.id)}</p>`;
- if(s.t==='input')h+=`<h2>${s.h}</h2>${s.p?`<p class="mute">${s.p}</p>`:''}`+s.f.map(([id,lb,ph,ta])=>`<label for="f_${id}">${lb}</label>`+(ta?`<textarea id="f_${id}" data-f="${id}" placeholder="${esc(ph)}">${esc(A(l.id)[id])}</textarea>`:`<input type="text" id="f_${id}" data-f="${id}" placeholder="${esc(ph)}" value="${esc(A(l.id)[id])}">`)).join('');
+ if(s.t==='input')h+=`<h2>${s.h}</h2>${s.p?`<p class="mute">${s.p}</p>`:''}`+s.f.map(([id,lb,ph,ta])=>`<label for="f_${id}">${lb}</label>`+(ta?`<textarea id="f_${id}" data-f="${id}" placeholder="${esc(ph)}">${esc(A(l.id)[id])}</textarea>`:`<input type="text" id="f_${id}" data-f="${id}" placeholder="${esc(ph)}" value="${esc(A(l.id)[id])}">`)+(SUG[id]?`<div class="sug">${SUG[id].map(v=>`<button data-act="sug" data-f="${id}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`:'')).join('')+'<p class="mute" style="margin-top:12px">Bir öneriye dokunabilir ya da kendi cümleni yazabilirsin.</p>';
  if(s.t==='choice'){const cur=A(l.id)[s.id];ok=!!cur;h+=`<h2>${s.h}</h2>`+s.o.map(o=>{const[lb,v]=Array.isArray(o)?o:[o,o];return `<button class="opt ${cur===v?'on':''}" data-act="pick" data-k="${s.id}" data-v="${esc(v)}">${lb}</button>`}).join('')}
  if(s.t==='timer')h+=`<h2>${s.h}</h2><p>${fill(s.p,l.id)}</p><div class="ring" id="ring"><div><div><div class="big" id="tn">${Math.floor(s.sec/60)}:${String(s.sec%60).padStart(2,'0')}</div><div class="mute" id="tl">hazır</div></div></div></div><div class="row" style="justify-content:center"><button class="btn ghost sm" data-act="tstart" data-v="${s.sec}">Sayacı başlat</button></div>`;
  if(s.t==='breath')h+=`<h2>${s.h}</h2><p>${s.p}</p><div class="orbbox"><div class="orb" id="orb"></div></div><div class="blab" id="blab">&nbsp;</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost sm" data-act="bstart">Başlat</button></div>`;
@@ -301,20 +305,26 @@ function vLesson(){
  h+=`<div class="row" style="margin-top:22px"><button class="btn" data-act="next" ${ok?'':'disabled'}>Devam</button>${st>0?'<button class="btn ghost sm" data-act="back">Geri</button>':''}</div>`;
  return h}
 
+function vSos(){return `<h1>Şu an ne oluyor?</h1>`+SOS.map(x=>`<button class="opt" data-act="sosgo" data-v="${x.id}">${x.l}</button>`).join('')+`<p class="crisis">Kendine ya da başkasına zarar verme düşüncen varsa bu uygulama yeterli değil: hemen <b>112</b>’yi ara ya da güvendiğin birine ulaş.</p><button class="btn ghost sm" data-act="tab" data-v="today">Geri</button>`}
+function vSosRun(){const x=SOS.find(y=>y.id===U.sos),s=x.s;let h=`<span class="tag">${x.tool}</span><h2 style="margin-top:14px">${s.h}</h2><p>${s.p}</p>`;
+ if(s.t==='breath')h+=`<div class="orbbox"><div class="orb" id="orb"></div></div><div class="blab" id="blab">&nbsp;</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm" data-act="bstart">Başlat</button></div>`;
+ else h+=`<div class="ring" id="ring"><div><div><div class="big" id="tn">${Math.floor(s.sec/60)}:${String(s.sec%60).padStart(2,'0')}</div><div class="mute" id="tl">hazır</div></div></div></div><div class="row" style="justify-content:center"><button class="btn sm" data-act="tstart" data-v="${s.sec}">Başlat</button></div>`;
+ return h+`<div class="row" style="margin-top:24px"><button class="btn ghost sm" data-act="tab" data-v="today">Bitti, ana ekrana dön</button></div><p class="crisis">Kendine ya da başkasına zarar verme düşüncen varsa hemen <b>112</b>’yi ara.</p>`}
 function render(){
  clearT();
+ if(S.view==='lesson'&&U.lid&&!S.done[U.lid]){S.cur={lid:U.lid,st:U.st,pre:U.pre}}
  const tabs=[['today','Bugün'],['plan','Plan'],['tools','Araçlarım'],['measure','Ölçüm']];
- const inApp=S.plan.length&&!['quiz','welcome','lesson'].includes(S.view);
+ const inApp=S.plan.length&&!['quiz','welcome','lesson','sosrun'].includes(S.view);
  $('#nav').innerHTML=inApp?tabs.map(t=>`<button class="${S.view===t[0]?'on':''}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`).join(''):'';
  const sk=S.plan.length?streak():0;$('#streak').textContent=sk?sk+' gün seri':'';
- const V={welcome:vWelcome,quiz:vQuiz,result:vResult,today:vToday,plan:vPlan,tools:vTools,measure:vMeasure,retest:vRetest,lesson:vLesson}[S.view]||vWelcome;
+ const V={welcome:vWelcome,quiz:vQuiz,result:vResult,today:vToday,plan:vPlan,tools:vTools,measure:vMeasure,retest:vRetest,lesson:vLesson,sos:vSos,sosrun:vSosRun}[S.view]||vWelcome;
  $('#app').innerHTML=V();
 }
 const go=v=>{S.view=v;U.reset=false;save();render();window.scrollTo(0,0)};
 
 function startTimer(sec){const end=Date.now()+sec*1000,r=$('#ring'),tn=$('#tn'),tl=$('#tl');tl.textContent='devam ediyor';
  U.tm=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));tn.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');r.style.setProperty('--p',(100-left/sec*100)+'%');if(!left){clearInterval(U.tm);tl.textContent='süre doldu'}},250)}
-function startBreath(){const s=LB[U.lid].s[U.st],orb=$('#orb'),lab=$('#blab');let c=0,i=0;
+function startBreath(){const s=S.view==='sosrun'?SOS.find(x=>x.id===U.sos).s:LB[U.lid].s[U.st],orb=$('#orb'),lab=$('#blab');let c=0,i=0;
  const step=()=>{if(c>=s.cyc){lab.textContent='Tamam';orb.style.transform='scale(.6)';return}const[t,sec,sc]=s.ph[i];lab.textContent=t+' · '+(c+1)+'/'+s.cyc;orb.style.transitionDuration=sec+'s';orb.style.transform='scale('+sc+')';i++;if(i>=s.ph.length){i=0;c++}U.bt=setTimeout(step,sec*1000)};step()}
 
 document.addEventListener('click',e=>{
@@ -323,12 +333,15 @@ document.addEventListener('click',e=>{
  if(a==='ans'){S.quiz[U.q]=+v;if(U.q<QZ.length-1){U.q++;save();render()}else{score();go('result')}}
  if(a==='qback'){U.q--;render()}
  if(a==='tab')go(v);
- if(a==='start'){U.lid=b.dataset.id;U.st=-1;U.pre=5;U.post=5;go('lesson')}
+ if(a==='start'){const id=b.dataset.id;if(S.cur&&S.cur.lid===id&&!S.done[id]){U.lid=id;U.st=S.cur.st;U.pre=S.cur.pre;U.post=5}else{U.lid=id;U.st=-1;U.pre=5;U.post=5}go('lesson')}
+ if(a==='sug'){A(U.lid)[b.dataset.f]=v;save();const el=document.getElementById('f_'+b.dataset.f);if(el)el.value=v}
+ if(a==='sos')go('sos');
+ if(a==='sosgo'){U.sos=v;go('sosrun')}
  if(a==='next'){U.st++;save();render();window.scrollTo(0,0)}
  if(a==='back'){U.st--;render()}
  if(a==='exit')go(S.plan.length&&S.base?'today':'welcome');
  if(a==='pick'){A(U.lid)[b.dataset.k]=v;save();render()}
- if(a==='finish'){const l=LB[U.lid],c=l.s.find(s=>s.t==='commit');S.done[l.id]={pre:U.pre,post:U.post,date:today(),applied:S.done[l.id]?.applied??null};S.commits[l.id]=fill(c.tpl,l.id,1);U.st++;save();render();window.scrollTo(0,0)}
+ if(a==='finish'){S.cur=null;const l=LB[U.lid],c=l.s.find(s=>s.t==='commit');S.done[l.id]={pre:U.pre,post:U.post,date:today(),applied:S.done[l.id]?.applied??null};S.commits[l.id]=fill(c.tpl,l.id,1);U.st++;save();render();window.scrollTo(0,0)}
  if(a==='tstart'){b.disabled=true;startTimer(+v)}
  if(a==='bstart'){b.disabled=true;startBreath()}
  if(a==='applied'){S.done[b.dataset.id].applied=+v;save();render()}
@@ -344,7 +357,7 @@ document.addEventListener('input',e=>{
  if(t.dataset.f){A(U.lid)[t.dataset.f]=t.value.trim();save()}
  if(t.id==='sl'){$('#slv').textContent=t.value;if(U.st<0)U.pre=+t.value;else U.post=+t.value}
 });
-if(S.view==='lesson'||S.view==='quiz'||S.view==='retest')S.view=S.plan.length&&S.base?'today':'welcome';
+if(['lesson','quiz','retest','sos','sosrun'].includes(S.view))S.view=S.plan.length&&S.base?'today':'welcome';
 render();
 }
 </script>
