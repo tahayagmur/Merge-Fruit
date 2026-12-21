@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyun testçisi ol | TamgaStudio</title>
+<meta name="description" content="TamgaStudio'nun 7 Android oyununu Google Play'e çıkmadan önce ücretsiz oyna. Android telefon ve Google hesabı yeterli.">
+<link rel="canonical" href="https://tamgastudio.com/test/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamgastudio.com/test/">
+<meta property="og:title" content="Oyunlarımızı çıkmadan önce sen oyna">
+<meta property="og:description" content="7 Android oyunu, ücretsiz. Katılmak iki dakika sürer.">
+<meta property="og:image" content="https://tamgastudio.com/tamga-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0c0d;--pan:#111618;--line:#223033;--txt:#e8eff0;--mut:#9fb0b3;--acc:#00e58c;--acc-ink:#02170e;--warn:#ffcf5a;--sans:'Space Grotesk',system-ui,sans-serif}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--txt);font:400 1.05rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--warn);outline-offset:3px;border-radius:4px}
+.w{width:min(760px,100% - 40px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--txt);text-decoration:none}
+.logo img{width:28px;height:28px;object-fit:cover;border-radius:6px}
+.dil{background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:10px 14px;font:500 .95rem var(--sans);cursor:pointer;min-height:44px}
+.dil:hover{border-color:var(--mut)}
+.ust{padding:clamp(36px,7vh,72px) 0 44px}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.lead{margin-top:18px;color:var(--mut);font-size:1.12rem;max-width:36em}
+.adim{border-top:1px solid var(--line);padding:36px 0}
+h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.015em}
+.adim p{color:var(--mut);margin:10px 0 0;max-width:38em}
+.btn{display:inline-block;margin-top:20px;background:var(--acc);color:var(--acc-ink);font:700 1.05rem/1.2 var(--sans);text-decoration:none;padding:16px 26px;border-radius:10px}
+.btn:hover{background:#4cf5b2}
+.oyunlar{list-style:none;margin-top:22px;display:grid;gap:10px}
+.oyunlar li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.oyunlar img{width:64px;height:64px;border-radius:14px;display:block}
+.oyunlar b{display:block;font-size:1.08rem;line-height:1.25}
+.oyunlar span{color:var(--mut);font-size:.95rem;line-height:1.4;display:block;margin-top:3px}
+.oyunlar a{border:1px solid var(--acc);border-radius:9px;padding:12px 16px;text-decoration:none;font-weight:700;white-space:nowrap}
+.oyunlar a:hover{background:#0e211a}
+.oyunlar li.ok a{border-color:var(--line);color:var(--mut)}
+.oyunlar .ilk{border-color:var(--acc)}
+.soru{border-top:1px solid var(--line);padding:36px 0 20px}
+.soru dt{font-weight:700;margin-top:22px}
+.soru dd{color:var(--mut);margin-top:4px;max-width:38em}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 40px;color:var(--mut);font-size:.95rem}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 22px}
+html:not([lang=en]) [data-en]{display:none}
+html[lang=en] [data-en]{display:revert}
+html[lang=en] [data-tr]{display:none}
+@media(max-width:520px){.oyunlar li{grid-template-columns:56px minmax(0,1fr)}.oyunlar img{width:56px;height:56px}.oyunlar a{grid-column:1/-1;text-align:center}.btn{display:block;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="../"><img src="../tamga-logo.jpg" alt="" width="28" height="28">TamgaStudio</a>
+<button class="dil" type="button" id="dil"><span data-tr>English</span><span data-en>Türkçe</span></button>
+</div></header>
+<main class="w">
+<div class="ust">
+<h1><span data-tr>Oyunlarımızı çıkmadan önce sen oyna</span><span data-en>Play our games before they launch</span></h1>
+<p class="lead"><span data-tr>7 Android oyunumuz Google Play'de yayına çıkmak için gerçek oyuncu bekliyor. Ücretsiz, katılmak iki dakika sürer. Android telefon ve Google hesabı yeterli.</span><span data-en>Seven of our Android games need real players before Google Play lets us release them. It's free and takes two minutes. You need an Android phone and a Google account.</span></p>
+</div>
+
+<section class="adim">
+<h2><span data-tr>1. Test grubuna katıl</span><span data-en>1. Join the test group</span></h2>
+<p><span data-tr>Google, testi yalnız bu gruptaki kişilere açar. Telefonundaki Play Store hangi hesapla açıksa o hesapla gir: açılan sayfada önce "Oturum açın", sonra "Gruba katıl" düğmesine bas. Üye listesini diğer testçiler göremez.</span><span data-en>Google only opens the test to people in this group. Use the same account as your phone's Play Store: on the page that opens, press "Sign in", then "Join group". Other testers can't see the member list.</span></p>
+<a class="btn" href="https://groups.google.com/g/tamgastudio-testers/about" target="_blank" rel="noopener"><span data-tr>Gruba katıl</span><span data-en>Join the group</span></a>
+</section>
+
+<section class="adim">
+<h2><span data-tr>2. Bir oyun seç ve teste gir</span><span data-en>2. Pick a game and join its test</span></h2>
+<p><span data-tr>Açılan sayfada "Test kullanıcısı ol" düğmesine bas, sonra çıkan bağlantıdan oyunu indir. Birinden başla; vaktin varsa hepsine katıl.</span><span data-en>Press "Become a tester" on the page that opens, then download the game from the link it shows. Start with one, and join them all if you have time.</span></p>
+<ul class="oyunlar" id="oyunlar"></ul>
+</section>
+
+<section class="adim">
+<h2><span data-tr>3. En az 14 gün testte kal</span><span data-en>3. Stay in the test for at least 14 days</span></h2>
+<p><span data-tr>Arada bir açıp oyna. Google 14 günü kesintisiz sayıyor, bu yüzden testten çıkma. Takıldığın ya da sevmediğin bir şey olursa yaz, düzeltiriz:</span><span data-en>Open it and play now and then. Google counts 14 days in a row, so please don't leave the test. If something breaks or annoys you, tell us and we'll fix it:</span> <a href="mailto:ceo@bionests.com?subject=Test">ceo@bionests.com</a></p>
+</section>
+
+<section class="soru">
+<h2><span data-tr>Merak edilenler</span><span data-en>Questions</span></h2>
+<dl>
+<dt><span data-tr>"Uygulama bulunamadı" diyor, ne yapayım?</span><span data-en>It says the app isn't available. What now?</span></dt>
+<dd><span data-tr>Gruba katıldığın hesapla açtığından emin ol. Yeni katıldıysan birkaç dakika bekleyip yeniden dene.</span><span data-en>Check that you're using the account that joined the group. If you've just joined, wait a few minutes and try again.</span></dd>
+<dt><span data-tr>iPhone ile olur mu?</span><span data-en>Can I use an iPhone?</span></dt>
+<dd><span data-tr>Hayır, bu test yalnız Android için. Oyunların çoğunu <a href="../">sitemizde</a> tarayıcıdan oynayabilirsin.</span><span data-en>No, this test is Android only. You can play most of the games in your browser on <a href="../en.html">our site</a>.</span></dd>
+<dt><span data-tr>Nasıl çıkarım?</span><span data-en>How do I leave?</span></dt>
+<dd><span data-tr>Oyunun test sayfasındaki "Programdan ayrıl" düğmesine bas, sonra gruptan ayrıl.</span><span data-en>Press "Leave the program" on the game's test page, then leave the group.</span></dd>
+</dl>
+</section>
+</main>
+<footer><div class="w"><span>© 2026 TamgaStudio</span><a href="../privacy-policy.html"><span data-tr>Gizlilik</span><span data-en>Privacy</span></a><a href="../"><span data-tr>Ana sayfa</span><span data-en>Home</span></a></div></footer>
+<script>
+(function(){
+var O=[
+['mergefruit','Merge Fruit','Aynı meyveleri birleştir, en büyüğünü yap.','Merge matching fruit and grow the biggest one.'],
+['wolftowoof','Wolf to Woof','Vahşi kurtları evcilleştir, ilk köpekleri yetiştir.','Tame wild wolves and raise the first dogs.'],
+['knightrush','Knight Rush','Ordunu kapılarda çoğalt, kaleye saldır.','Multiply your army at the gates and storm the castle.'],
+['omnimerge','OmniMerge','Su ve ateşten robotlara: elementleri birleştir.','From water and fire to robots: combine elements.'],
+['doublecross','Double Cross','Çeteye gizli polis olarak sız. 16 yaş ve üzeri.','Go undercover in a city gang. Ages 16 and up.'],
+['camouflage3d','Camouflage 3D','Nesneyi desenin içinde kaybolana kadar döndür.','Rotate the object until it vanishes into the pattern.'],
+['typerush','TypeRush','Hızlı yaz, botları geç.','Type fast and beat the bots.']];
+var ul=document.getElementById('oyunlar'),kayit={};
+try{kayit=JSON.parse(localStorage.getItem('tamga-test')||'{}')||{}}catch(e){}
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+function iki(tr,en){var f=document.createDocumentFragment(),a=el('span'),b=el('span');a.setAttribute('data-tr','');b.setAttribute('data-en','');a.textContent=tr;b.textContent=en;a.style.cssText=b.style.cssText='color:inherit;font-size:inherit;margin:0';f.append(a,b);return f}
+O.forEach(function(o,i){
+var li=el('li',(i?'':'ilk ')+(kayit[o[0]]?'ok':'')),img=el('img'),d=el('div'),b=el('b'),s=el('span'),a=el('a');
+img.src='ikon/'+o[0]+'.jpg';img.alt='';img.width=img.height=64;b.textContent=o[1];s.append(iki(o[2],o[3]));d.append(b,s);
+a.href='https://play.google.com/apps/testing/com.tamgastudio.'+o[0];a.target='_blank';a.rel='noopener';
+function yaz(){a.replaceChildren(kayit[o[0]]?iki('Açıldı, tekrar aç','Opened, open again'):iki('Teste gir','Join test'))}
+yaz();a.addEventListener('click',function(){kayit[o[0]]=1;li.classList.add('ok');yaz();try{localStorage.setItem('tamga-test',JSON.stringify(kayit))}catch(e){}});
+li.append(img,d,a);ul.append(li)});
+function dil(l){document.documentElement.lang=l;document.title=l==='en'?'Become a game tester | TamgaStudio':'Oyun testçisi ol | TamgaStudio'}
+var q=new URLSearchParams(location.search).get('lang');
+dil(q==='en'||q==='tr'?q:/^tr/i.test(navigator.language||'')?'tr':'en');
+document.getElementById('dil').addEventListener('click',function(){dil(document.documentElement.lang==='tr'?'en':'tr')});
+})();
+</script>
+</body>
+</html>
